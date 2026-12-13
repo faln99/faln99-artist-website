@@ -1,0 +1,3 @@
+Letakkan file lagu Anda di folder ini.
+Format yang didukung browser modern: MP3, WAV, OGG, M4A, AAC, FLAC, WEBM.
+Nama file akan dipakai sebagai judul otomatis jika tidak diatur di library.json.

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Owner Access — FALN99</title>
+  <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body class="admin-login-body">
+  <main class="login-shell">
+    <a class="login-back" href="/">← KEMBALI KE FALN99</a>
+    <section class="login-card">
+      <div class="login-mark">F/99</div>
+      <div class="eyebrow">PRIVATE ARTIST ACCESS</div>
+      <h1>Owner <em>portal.</em></h1>
+      <p class="login-intro">Panel pengelolaan arsip musik dan identitas artist FALN99. Area ini hanya untuk pemilik website.</p>
+      {% if not configured %}
+        <div class="notice notice-warning">
+          <strong>Panel belum dikonfigurasi.</strong>
+          <span>Jalankan <code>setup_admin.bat</code> satu kali di komputer server untuk membuat akun pemilik.</span>
+        </div>
+      {% else %}
+        {% if error %}<div class="notice notice-error">{{ error }}</div>{% endif %}
+        <form class="login-form" method="post" action="/admin/login" autocomplete="on">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label>Nama pengguna<input type="text" name="username" autocomplete="username" maxlength="80" required autofocus></label>
+          <label>Kata sandi<input type="password" name="password" autocomplete="current-password" required></label>
+          <button class="admin-button admin-button-primary login-submit" type="submit">Masuk ke panel <span>↗</span></button>
+        </form>
+        <div class="login-security">SESSION TERBATAS · MAKSIMAL 2 JAM INAKTIF</div>
+      {% endif %}
+    </section>
+    <div class="login-footer"><span>FALN99 / THE DARK WITHIN US.</span><span>OWNER ACCESS ONLY</span></div>
+  </main>
+</body>
+</html>

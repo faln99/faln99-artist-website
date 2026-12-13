@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="{{ page_description|default('FALN99 — proyek musik independen yang menelusuri sisi gelap manusia melalui horor, rock, metal, blues, dan eksplorasi suara lainnya.') }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page_title|default('FALN99 — The Dark Within Us') }}">
+  <meta property="og:description" content="{{ page_description|default('Genre berubah. Bayangan manusia tetap tinggal.') }}">
+  <meta property="og:image" content="{{ page_image|default(url_for('static', filename='images/faln99-master-artwork.webp', _external=True)) }}">
+  <meta property="og:image:alt" content="FALN99 — The Dark Within Us, master artwork">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title|default('FALN99 — The Dark Within Us') }}">
+  <meta name="twitter:description" content="{{ page_description|default('Independent music project exploring the human shadow.') }}">
+  <meta name="twitter:image" content="{{ page_image|default(url_for('static', filename='images/faln99-master-artwork.webp', _external=True)) }}">
+  <title>{{ page_title|default("FALN99 — Official Music") }}</title>
+  <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=1.7">
+  <script src="/static/app.js?v=1.7" defer></script>
+</head>
+<body class="faln99-site" data-page-mode="{{ page_mode|default('home') }}" data-page-slug="{{ page_slug|default('') }}">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="/#home" aria-label="FALN99 — kembali ke beranda"><span class="wordmark-symbol">F/99</span><span id="brand-name">FALN99</span></a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a class="nav-link active" href="/#home">Beranda</a>
+      <a class="nav-link" href="/#releases">Rilisan</a>
+      <a class="nav-link" href="/#collections">Koleksi</a>
+      <a class="nav-link" href="/#mood-explorer">Jelajahi</a>
+      <a class="nav-link" href="/#music">Musik</a>
+    </nav>
+    <a class="header-listen" href="/#music">Dengarkan <span>↗</span></a>
+  </header>
+
+  <main>
+    {% if page_mode == 'home' %}
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span id="hero-kicker">INDEPENDENT SUNO MUSIC PROJECT · INDONESIA</span></div>
+        <h1 id="hero-name">THE DARK<br><em>WITHIN US.</em></h1>
+        <p class="hero-tagline" id="hero-tagline">Menelusuri sisi gelap manusia melalui suara.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#music"><span class="button-play">▶</span> Masuk ke arsip musik</a>
+          <a class="text-link" href="#about">Tentang FALN99 <span>↗</span></a>
+        </div>
+        <div class="hero-footnote"><span class="live-dot"></span> THE MONSTER IS SOMETIMES THE MIRROR</div>
+      </div>
+
+      <figure class="hero-art" aria-label="Master artwork resmi FALN99">
+        <img class="master-artwork" src="/static/images/faln99-master-artwork.webp" alt="Artwork FALN99: sosok berjubah di depan bulan merah, reruntuhan bergaya gothic, dengan judul The Dark Within Us." fetchpriority="high">
+        <figcaption class="art-topline"><span>FALN99 / MASTER ARTWORK</span><span>KEY VISUAL Nº 001</span></figcaption>
+        <div class="art-bottomline"><span>HORROR / ROCK / METAL / BLUES</span><b>THE HUMAN SHADOW</b></div>
+      </figure>
+      <div class="hero-index"><span>01</span><span class="index-rule"></span><span>THE HUMAN SHADOW · SCROLL TO EXPLORE</span></div>
+    </section>
+
+    <section class="territory-section section-shell" id="territory">
+      <div class="territory-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE CREATIVE TERRITORY</div>
+          <h2>ONE CORE.<br><em>MANY FORMS.</em></h2>
+        </div>
+        <p>Genre boleh berganti. Titik berangkatnya tetap sama: manusia, sisi gelap yang disembunyikan, dan dunia batin yang jarang terlihat.</p>
+      </div>
+      <div class="territory-grid">
+        <article class="territory-card territory-primary">
+          <div class="territory-card-top"><span>01 / PRIMARY TERRITORY</span><span class="territory-mark">✳</span></div>
+          <h3>HORROR</h3>
+          <p>Wilayah utama FALN99. Ketakutan, kegelisahan, kegelapan, dan hal-hal yang membuat manusia berhadapan dengan dirinya sendiri.</p>
+          <div class="territory-card-foot"><span>THE CENTRAL GRAVITY</span><span>01</span></div>
+        </article>
+        <article class="territory-card">
+          <div class="territory-card-top"><span>02 / HEAVIER FORMS</span><span class="territory-mark">╱╲</span></div>
+          <h3>ROCK <i> / </i> METAL</h3>
+          <p>Dua warna dengan energi yang lebih keras—menjadi ruang untuk intensitas, benturan, dan pelepasan.</p>
+          <div class="territory-card-foot"><span>WEIGHT / IMPACT</span><span>02</span></div>
+        </article>
+        <article class="territory-card">
+          <div class="territory-card-top"><span>03 / RAW EXPRESSION</span><span class="territory-mark">〰</span></div>
+          <h3>BLUES</h3>
+          <p>Warna yang lebih membumi untuk rasa getir, luka, kehilangan, dan kejujuran emosional.</p>
+          <div class="territory-card-foot"><span>THE HUMAN WOUND</span><span>03</span></div>
+        </article>
+        <article class="territory-card territory-other">
+          <div class="territory-card-top"><span>04 / OPEN TERRITORY</span><span class="territory-mark">＋</span></div>
+          <h3>ELSEWHERE</h3>
+          <p>Genre dan eksperimen lain tetap punya tempat. Variasi suara, satu benang merah tematik.</p>
+          <div class="territory-card-foot"><span>EXPERIMENT / ATMOSPHERE</span><span>04</span></div>
+        </article>
+      </div>
+      <div class="territory-statement"><span>GENRE IS THE LANGUAGE.</span><strong>THE HUMAN SHADOW IS THE SUBJECT.</strong></div>
+    </section>
+
+    <section class="featured-section section-shell" id="featured-section" hidden>
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> SELECTED BY FALN99</div><h2>Featured <em>tracks.</em></h2></div>
+        <p class="section-description">Pilihan karya yang menjadi pintu masuk ke dunia suara dan tema FALN99.</p>
+      </div>
+      <div class="featured-grid" id="featured-tracks"></div>
+    </section>
+
+    <section class="mood-explorer-section section-shell" id="mood-explorer">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> FIND YOUR INNER WEATHER</div><h2>Mood <em>explorer.</em></h2></div>
+        <p class="section-description">Jelajahi arsip FALN99 berdasarkan suasana batin. Bukan soal genre—mulai dari perasaan yang ingin Anda masuki.</p>
+      </div>
+      <div class="mood-grid" id="mood-grid">
+        <div class="collection-placeholder"><span>F/99 — MOOD ARCHIVE</span><p>Suasana lagu akan muncul setelah mood ditambahkan melalui Owner Control Panel.</p></div>
+      </div>
+    </section>
+
+    <section class="mood-journey-section section-shell" id="mood-journey" hidden>
+      <div class="mood-journey-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> A LISTENING JOURNEY</div><h2 id="mood-journey-title">Enter this <em>state.</em></h2><p id="mood-journey-description">Urutan dengar disusun dari lagu-lagu yang memiliki suasana berdekatan.</p></div>
+        <button class="primary-button" id="start-mood-journey" type="button" disabled><span class="button-play">▶</span> Mulai perjalanan</button>
+      </div>
+      <div class="track-list" id="mood-journey-track-list" aria-live="polite"></div>
+    </section>
+
+    <section class="release-section section-shell" id="releases">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> DISCOGRAPHY</div><h2>Releases <em>& singles.</em></h2></div>
+        <p class="section-description">Album, EP, dan single FALN99—setiap rilisan memiliki ruang dan cerita tersendiri.</p>
+      </div>
+      <div class="release-grid" id="release-grid">
+        <div class="empty-state compact-empty"><div class="empty-mark">F/99</div><h3>Belum ada rilisan.</h3><p>Rilisan akan muncul setelah katalog lagu ditambahkan.</p></div>
+      </div>
+    </section>
+
+    <section class="collection-section section-shell" id="collections">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> THEMATIC ARCHIVE</div><h2>Curated <em>worlds.</em></h2></div>
+        <p class="section-description">Koleksi yang menghubungkan lagu melalui tema, suasana, dan pengalaman batin—melampaui batas genre.</p>
+      </div>
+      <div class="collection-grid" id="collection-grid">
+        <div class="collection-placeholder"><span>F/99 — THEMATIC COLLECTIONS</span><p>Koleksi tematik akan muncul di sini saat dikurasi melalui library.json.</p></div>
+      </div>
+    </section>
+
+    <div class="discovery-grid section-shell" id="discovery-grid">
+      <section class="discovery-panel" id="recently-added">
+        <div class="section-heading discovery-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> FRESH FROM THE ARCHIVE</div><h2>Recently <em>added.</em></h2></div><p class="section-description">Karya yang paling baru masuk ke arsip FALN99.</p></div>
+        <div class="discovery-track-list" id="recent-tracks"><div class="collection-placeholder"><span>F/99 — RECENT ARRIVALS</span><p>Rilisan baru akan muncul di sini.</p></div></div>
+      </section>
+      <section class="discovery-panel" id="hidden-gems" hidden>
+        <div class="section-heading discovery-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> FROM THE DEEP ARCHIVE</div><h2>Hidden <em>gems.</em></h2></div><p class="section-description">Karya pilihan yang layak ditemukan kembali.</p></div>
+        <div class="discovery-track-list" id="hidden-gem-tracks"></div>
+      </section>
+    </div>
+
+    <section class="music-section section-shell" id="music">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> THE SOUND ARCHIVE</div><h2>Music <em>archive.</em></h2></div>
+        <p class="section-description" id="library-description">Horor menjadi wilayah utama. Rock, metal, blues, dan eksplorasi lain hadir sebagai bahasa berbeda untuk menceritakan manusia.</p>
+      </div>
+
+      <div class="library-toolbar">
+        <div class="library-count"><span class="count-number" id="track-count">00</span><span>TRACKS IN ARCHIVE</span></div>
+        <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Cari judul, genre, mood, cerita, atau tema…" autocomplete="off" aria-label="Cari di seluruh arsip FALN99"><kbd>⌘ K</kbd><button type="button" id="search-clear" aria-label="Hapus pencarian" hidden>×</button></label>
+      </div>
+      <p class="search-context" id="search-context">Pencarian mencakup judul, genre, suasana, tema, deskripsi, dan cerita lagu.</p>
+      <div class="genre-filters" id="genre-filters"><button class="filter-chip selected" data-genre="all">Semua karya</button></div>
+      <div class="track-list" id="track-list" aria-live="polite">
+        <div class="empty-state"><div class="empty-mark">F/99</div><h3>Arsip sedang menunggu rilisan.</h3><p>Tambahkan lagu ke folder <code>music</code> untuk mulai membangun katalog FALN99.</p></div>
+      </div>
+      <div class="library-note"><span class="note-icon">ⓘ</span> Semua audio hanya tersedia untuk didengarkan melalui pemutar di website.</div>
+    </section>
+
+    <section class="about-section section-shell" id="about">
+      <div class="about-stamp"><span>FALN99<br>MASTER<br>IDENTITY</span><b>F/99</b></div>
+      <div class="about-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> BEHIND THE SOUND</div>
+        <h2>The human<br><em>condition.</em></h2>
+        <p id="artist-bio">FALN99 adalah proyek musik independen yang bergerak terutama di wilayah horor, lalu menjelajah rock, metal, blues, dan sejumlah warna lain.</p>
+        <div class="about-meta"><span id="artist-location">INDEPENDENT SUNO MUSIC PROJECT · INDONESIA</span><span class="meta-divider"></span><span>MADE TO BE HEARD</span></div>
+      </div>
+      <div class="about-decoration"><div class="deco-ring"></div><span>GENRE CHANGES.<br>THE SHADOW REMAINS.</span><b>FALN99</b></div>
+    </section>
+    {% else %}
+    <section class="detail-page section-shell" id="detail-page">
+      <a class="detail-back" href="/#releases">← KEMBALI KE ARSIP FALN99</a>
+      <div class="detail-hero" id="detail-hero">
+        <div class="detail-art"><img id="detail-cover" src="/static/images/faln99-master-artwork.webp" alt="Artwork FALN99"></div>
+        <div class="detail-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span id="detail-eyebrow">FALN99 / RELEASE ARCHIVE</span></div>
+          <h1 id="detail-title">Memuat arsip…</h1>
+          <p id="detail-description" class="detail-description"></p>
+          <div id="detail-meta" class="detail-meta"></div>
+          <button class="primary-button detail-play" id="detail-play" data-play="" hidden><span class="button-play">▶</span> Dengarkan sekarang</button>
+        </div>
+      </div>
+      <section class="detail-story" id="detail-story" hidden>
+        <div class="eyebrow"><span class="eyebrow-line"></span> NOTES FROM THE DARK</div>
+        <h2>The story <em>within.</em></h2>
+        <p id="detail-story-text"></p>
+        <div id="detail-themes" class="detail-themes"></div>
+        <p id="detail-credits" class="detail-credits"></p>
+      </section>
+      <section class="detail-track-section">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span id="detail-track-kicker">THE TRACKLIST</span></div><h2 id="detail-track-heading">In this <em>release.</em></h2></div><button class="journey-inline-button" id="detail-journey-start" type="button" hidden>▶ Mulai perjalanan terkait</button></div>
+        <div class="track-list" id="track-list" aria-live="polite"><div class="empty-state"><h3>Memuat daftar lagu…</h3></div></div>
+      </section>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer class="site-footer section-shell"><a class="footer-brand" href="/#home">F/ <span id="footer-name">FALN99</span></a><p id="footer-note">Genre berubah. Bayangan manusia tetap tinggal.</p><small class="footer-privacy">Statistik dengar bersifat agregat dan tidak menyimpan identitas pendengar.</small><span class="footer-copy">© <span id="current-year"></span> · FALN99 · ALL RIGHTS RESERVED</span></footer>
+
+  <aside class="player-bar" id="player-bar" aria-label="Pemutar musik">
+    <div class="player-track">
+      <div class="mini-cover" id="player-cover"><span>F/99</span></div>
+      <div class="player-track-copy"><strong id="player-title">Belum ada lagu diputar</strong><span id="player-artist">Pilih lagu dari Music Archive</span></div>
+    </div>
+    <div class="player-center">
+      <div class="player-controls"><button class="control-button mode-button" id="shuffle-button" aria-label="Putar acak" aria-pressed="false" title="Putar acak">⤨</button><button class="control-button" id="previous-button" aria-label="Lagu sebelumnya">⏮</button><button class="main-play-button" id="play-button" aria-label="Putar atau jeda" disabled>▶</button><button class="control-button" id="next-button" aria-label="Lagu berikutnya">⏭</button><button class="control-button mode-button" id="repeat-button" data-mode="off" aria-label="Ulangi" aria-pressed="false" title="Ulangi: mati">↻</button></div>
+      <div class="timeline"><span id="current-time">0:00</span><input id="seek-bar" type="range" min="0" max="1000" value="0" aria-label="Posisi lagu" disabled><span id="duration-time">0:00</span></div>
+    </div>
+    <div class="player-volume"><span>♫</span><input id="volume-bar" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div>
+    <div class="player-utilities"><button class="utility-button" id="queue-button" data-drawer="queue" aria-label="Buka antrean" title="Antrean"><span>≡</span><small id="queue-count">0</small></button><button class="utility-button" id="history-button" data-drawer="history" aria-label="Buka riwayat dengar" title="Riwayat dengar"><span>◷</span><small id="history-count">0</small></button></div>
+    <div class="player-status" id="player-status" role="status">READY</div>
+  </aside>
+  <button class="drawer-backdrop" id="drawer-backdrop" type="button" data-close-drawer aria-label="Tutup panel" hidden></button>
+  <aside class="listener-drawer" id="listener-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-heading"><div><span class="eyebrow"><span class="eyebrow-line"></span> FALN99 / LISTENING ROOM</span><h2 id="drawer-title">Listening queue.</h2><p id="drawer-subtitle"></p></div><button class="drawer-close" id="drawer-close" aria-label="Tutup">×</button></div>
+    <div class="drawer-tabs"><button type="button" data-drawer="queue">Antrean</button><button type="button" data-drawer="history">Riwayat</button><button type="button" id="drawer-clear">Kosongkan</button></div>
+    <div class="drawer-list" id="drawer-list"></div>
+    <p class="drawer-footnote">Riwayat dengar disimpan secara lokal di browser ini dan tidak dikirim ke server.</p>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

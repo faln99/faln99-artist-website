@@ -1,0 +1,1 @@
+Simpan artwork cover album, EP, single, lagu, atau koleksi tematik di folder ini. Isi nama file pada properti "cover" di library.json. Jika artwork khusus tidak ditentukan atau file tidak ditemukan, website menggunakan master artwork FALN99.

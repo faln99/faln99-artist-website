@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Owner Portal — FALN99</title>
+  <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/admin.css?v=1.7">
+  <script src="/static/admin.js?v=1.7" defer></script>
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="/"><span class="admin-brand-mark">F/99</span><span><strong>FALN99</strong><small>OWNER PORTAL / V1.7</small></span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="admin-nav" aria-label="Navigasi panel">
+        <button class="admin-nav-item active" data-view="overview"><span>◈</span> Ringkasan</button>
+        <button class="admin-nav-item" data-view="tracks"><span>♫</span> Musik <b id="nav-track-count">0</b></button>
+        <button class="admin-nav-item" data-view="releases"><span>▣</span> Album & rilisan</button>
+        <button class="admin-nav-item" data-view="collections"><span>▤</span> Koleksi tematik</button>
+        <button class="admin-nav-item" data-view="identity"><span>✳</span> Identitas artist</button>
+        <button class="admin-nav-item" data-view="analytics"><span>▥</span> Analitik</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-status"><i></i><span>PRIVATE SESSION ACTIVE</span></div>
+        <a href="/" target="_blank" rel="noopener">Lihat website publik ↗</a>
+        <button id="logout-button" class="logout-button">Keluar dari panel <span>↗</span></button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div><div class="eyebrow">FALN99 / PRIVATE WORKSPACE</div><h1 id="view-title">Ringkasan <em>arsip.</em></h1></div>
+        <div class="topbar-right"><span class="owner-pill"><i></i> OWNER MODE</span><a class="public-link" href="/" target="_blank" rel="noopener">Buka website ↗</a></div>
+      </header>
+
+      <section class="admin-view active" id="view-overview">
+        <div class="welcome-panel">
+          <div><div class="eyebrow">THE DARK WITHIN US / CONTROL ROOM</div><h2>Selamat datang<br><em>di ruang kendali.</em></h2><p>Kelola rilisan, cerita, artwork, dan arsip musik FALN99 dari satu tempat.</p></div>
+          <img src="/static/images/faln99-master-artwork.webp" alt="Artwork utama FALN99">
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>TRACKS IN ARCHIVE</span><strong id="stat-tracks">00</strong><small>File audio terdaftar</small></article>
+          <article class="stat-card"><span>DISCOGRAPHY</span><strong id="stat-releases">00</strong><small>Album, EP, dan single</small></article>
+          <article class="stat-card"><span>THEMATIC WORLDS</span><strong id="stat-collections">00</strong><small>Koleksi kurasi</small></article>
+          <article class="stat-card"><span>ARTIST IDENTITY</span><strong class="stat-word">FALN99</strong><small>Profil artist aktif</small></article>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="tracks"><span>01 / SOUND ARCHIVE</span><strong>Tambah lagu <i>↗</i></strong><small>Upload file audio dan isi detail karya.</small></button>
+          <button class="quick-card" data-go="releases"><span>02 / DISCOGRAPHY</span><strong>Buat rilisan <i>↗</i></strong><small>Susun album, EP, single, serta urutan track.</small></button>
+          <button class="quick-card" data-go="collections"><span>03 / THEMATIC ARCHIVE</span><strong>Kurasi koleksi <i>↗</i></strong><small>Hubungkan lagu lintas genre melalui tema.</small></button>
+        </div>
+        <div class="admin-note"><strong>Catatan keamanan</strong><p>Pengunjung website publik tidak memiliki akses ke panel ini. File audio disimpan di server dan tetap diproses melalui mekanisme pemutaran terenkripsi yang sudah ada.</p></div>
+      </section>
+
+      <section class="admin-view" id="view-analytics" hidden>
+        <div class="view-intro"><div><div class="eyebrow">05 / LISTENER INSIGHTS</div><h2>Artist <em>analytics.</em></h2><p>Ringkasan pemutaran dan eksplorasi karya FALN99. Data disimpan sebagai agregat harian tanpa identitas pendengar.</p></div><div class="analytics-controls"><label for="analytics-period">PERIODE</label><select id="analytics-period"><option value="7">7 hari</option><option value="30" selected>30 hari</option><option value="90">90 hari</option></select><button class="subtle-button" id="analytics-refresh" type="button">Perbarui ↻</button></div></div>
+        <div class="analytics-status" id="analytics-status" role="status">Memuat statistik…</div>
+        <div class="stat-grid analytics-stat-grid">
+          <article class="stat-card"><span>QUALIFIED PLAYS</span><strong id="analytics-total-plays">0</strong><small>Pemutaran melewati ambang</small></article>
+          <article class="stat-card"><span>COMPLETED LISTENS</span><strong id="analytics-completions">0</strong><small>Pemutaran mencapai minimal 90% durasi</small></article>
+          <article class="stat-card"><span>TRACK PAGE VIEWS</span><strong id="analytics-track-views">0</strong><small>Halaman lagu dibuka</small></article>
+          <article class="stat-card"><span>MOOD EXPLORATIONS</span><strong id="analytics-mood-explores">0</strong><small>Mood yang dipilih pengunjung</small></article>
+        </div>
+        <div class="admin-panel analytics-panel"><div class="panel-heading"><div><span class="panel-kicker">LISTENING TRENDS</span><h3>Tren <em>pemutaran.</em></h3></div><span class="analytics-caption">Tanggal mengikuti waktu lokal server</span></div><div class="analytics-trend" id="analytics-trend"><div class="empty-row">Belum ada data pemutaran.</div></div></div>
+        <div class="analytics-grid">
+          <div class="admin-panel analytics-panel"><div class="panel-heading"><div><span class="panel-kicker">MOST PLAYED</span><h3>Top <em>tracks.</em></h3></div></div><div class="analytics-list" id="analytics-top-tracks"><div class="empty-row">Belum ada data.</div></div></div>
+          <div class="admin-panel analytics-panel"><div class="panel-heading"><div><span class="panel-kicker">GENRE PERFORMANCE</span><h3>Genre <em>analytics.</em></h3></div></div><div class="analytics-bars" id="analytics-genres"><div class="empty-row">Belum ada data.</div></div></div>
+          <div class="admin-panel analytics-panel"><div class="panel-heading"><div><span class="panel-kicker">MOOD DISCOVERY</span><h3>Mood <em>insights.</em></h3></div></div><div class="analytics-bars" id="analytics-moods"><div class="empty-row">Belum ada data.</div></div></div>
+          <div class="admin-panel analytics-panel"><div class="panel-heading"><div><span class="panel-kicker">RELEASE PERFORMANCE</span><h3>Popular <em>releases.</em></h3></div></div><div class="analytics-list" id="analytics-releases"><div class="empty-row">Belum ada data.</div></div></div>
+          <div class="admin-panel analytics-panel analytics-wide"><div class="panel-heading"><div><span class="panel-kicker">CURATED WORLDS</span><h3>Collection <em>performance.</em></h3></div></div><div class="analytics-list" id="analytics-collections"><div class="empty-row">Belum ada data.</div></div></div>
+        </div>
+        <div class="admin-note"><strong>Bagaimana statistik dihitung?</strong><p>Play dihitung ketika progres pemutaran yang terukur mencapai minimal 30 detik (atau 50% durasi untuk lagu yang lebih pendek, dengan minimum 3 detik). Selesai diputar dihitung ketika audio berakhir secara alami dan progres pemutaran tercatat mencapai minimal 90% durasi. Data dikirim tanpa nama, email, alamat IP, atau ID sesi; penyimpanan berupa agregat per hari. Event dapat hilang bila server berhenti mendadak sebelum antrean penulisan selesai. Angka ini mengukur progres pemutaran, bukan apakah seseorang benar-benar mendengar dengan speaker aktif atau memperhatikan, dan bukan ukuran pendengar unik.</p></div>
+      </section>
+
+      <section class="admin-view" id="view-tracks" hidden>
+        <div class="view-intro"><div><div class="eyebrow">01 / THE SOUND ARCHIVE</div><h2>Kelola <em>musik.</em></h2><p>Upload lagu Suno, edit metadata, dan tentukan informasi yang tampil di halaman detail.</p></div><div class="format-note">AUDIO: MP3 · WAV · OGG · M4A · AAC · FLAC · WEBM<br>MAKSIMAL 500 MB / FILE</div></div>
+        <div class="admin-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">TRACK MANAGER</span><h3 id="track-form-title">Tambah lagu baru</h3></div><button type="button" class="subtle-button" id="reset-track-form">Reset form</button></div>
+          <form id="track-form" class="editor-form" enctype="multipart/form-data">
+            <input type="hidden" name="filename" id="track-filename">
+            <div class="form-grid">
+              <label class="field field-wide">File audio <input type="file" name="audio" id="track-audio" accept=".mp3,.wav,.ogg,.oga,.m4a,.aac,.flac,.webm"><small id="audio-help">Wajib saat menambahkan lagu baru. Saat edit, biarkan kosong untuk mempertahankan file.</small></label>
+              <label class="field">Judul lagu <input name="title" id="track-title" maxlength="180" required placeholder="Judul lagu"></label>
+              <label class="field">Artist / vokalis <input name="artist" id="track-artist" maxlength="120" placeholder="FALN99"></label>
+              <label class="field">Genre <input name="genre" id="track-genre" maxlength="80" list="genre-suggestions" placeholder="Horror"><datalist id="genre-suggestions"><option>Horror</option><option>Rock</option><option>Metal</option><option>Blues</option><option>Dark Ambient</option><option>Experimental</option></datalist></label>
+              <label class="field">Tahun <input name="year" id="track-year" maxlength="8" placeholder="2026"></label>
+              <label class="field">Nomor track <input name="track_number" id="track-number" maxlength="8" placeholder="01"></label>
+              <label class="field">Tema (pisahkan dengan koma) <input name="themes" id="track-themes" maxlength="500" placeholder="human shadow, inner conflict"></label>
+              <label class="field">Mood / suasana (pisahkan dengan koma) <input name="moods" id="track-moods" maxlength="500" list="mood-suggestions" placeholder="Dread, Isolation, Anxiety"><datalist id="mood-suggestions"><option>Fear</option><option>Dread</option><option>Despair</option><option>Melancholy</option><option>Anger</option><option>Obsession</option><option>Isolation</option><option>Anxiety</option><option>Grief</option><option>Defiance</option><option>Unease</option><option>Inner Conflict</option></datalist><small>Gunakan suasana yang benar-benar terasa dalam lagu, bukan sekadar label genre.</small></label>
+              <label class="field field-wide">Artwork lagu <input type="file" name="cover" id="track-cover-file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG, atau WebP. Maksimal 10 MB. Kosongkan untuk memakai artwork rilisan atau artwork utama.</small><span class="cover-current" id="track-cover-current"></span></label>
+              <label class="field featured-toggle-field"><span class="featured-toggle-label"><input type="checkbox" id="track-featured" name="featured"> <span><strong>Tampilkan sebagai Featured Track</strong><small>Lagu ini akan diprioritaskan pada bagian pilihan di beranda publik.</small></span></span></label>
+              <label class="field featured-toggle-field"><span class="featured-toggle-label"><input type="checkbox" id="track-hidden-gem" name="hidden_gem"> <span><strong>Tandai sebagai Hidden Gem</strong><small>Masukkan lagu ke bagian pilihan tersembunyi di beranda publik.</small></span></span></label>
+              <label class="field field-wide">Deskripsi singkat <textarea name="description" id="track-description" rows="3" maxlength="1200" placeholder="Gambaran singkat tentang lagu…"></textarea></label>
+              <label class="field field-wide">Cerita di balik lagu <textarea name="story" id="track-story" rows="5" maxlength="5000" placeholder="Inspirasi, pengalaman batin, atau narasi yang melatarbelakangi lagu…"></textarea></label>
+              <label class="field field-wide">Kredit <input name="credits" id="track-credits" maxlength="500" placeholder="Music / lyrics / production…"></label>
+            </div>
+            <div class="form-actions"><span class="form-feedback" id="track-feedback"></span><button class="admin-button admin-button-primary" type="submit">Simpan lagu <span>↗</span></button></div>
+          </form>
+        </div>
+        <div class="admin-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">YOUR AUDIO FILES</span><h3>Arsip lagu <em id="track-list-count">(0)</em></h3></div><input class="table-search" id="track-admin-search" type="search" placeholder="Cari lagu…"></div>
+          <div class="managed-list" id="managed-tracks"><div class="loading-row">Memuat arsip lagu…</div></div>
+        </div>
+      </section>
+
+      <section class="admin-view" id="view-releases" hidden>
+        <div class="view-intro"><div><div class="eyebrow">02 / DISCOGRAPHY</div><h2>Album & <em>rilisan.</em></h2><p>Buat album, EP, single, atau kompilasi. Urutkan lagu di daftar terpilih dengan menyeretnya ke posisi yang diinginkan.</p></div><div class="format-note">RELEASE TYPES<br>ALBUM · EP · SINGLE · COMPILATION</div></div>
+        <div class="admin-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">RELEASE EDITOR</span><h3 id="release-form-title">Buat rilisan baru</h3></div><button type="button" class="subtle-button" id="reset-release-form">Reset form</button></div>
+          <form id="release-form" class="editor-form">
+            <input type="hidden" id="release-id">
+            <div class="form-grid">
+              <label class="field">Judul rilisan <input id="release-title" maxlength="180" required placeholder="Nama album / EP"></label>
+              <label class="field">Jenis rilisan <select id="release-type"><option value="album">Album</option><option value="ep">EP</option><option value="single">Single</option><option value="compilation">Compilation</option></select></label>
+              <label class="field">Tahun <input id="release-year" maxlength="8" placeholder="2026"></label>
+              <label class="field">Tema / subjudul <input id="release-theme" maxlength="120" placeholder="PSYCHOLOGICAL HORROR"></label>
+              <label class="field field-wide">Artwork rilisan <input type="file" id="release-cover-file" accept="image/png,image/jpeg,image/webp"><small>Artwork PNG, JPG, atau WebP. Kosongkan jika ingin memakai artwork utama.</small><span class="cover-current" id="release-cover-current"></span></label>
+              <label class="field field-wide">Deskripsi <textarea id="release-description" rows="3" maxlength="1600" placeholder="Konsep, suasana, atau cerita tentang rilisan…"></textarea></label>
+            </div>
+            <div class="track-picker-heading"><div><span class="panel-kicker">TRACKLIST BUILDER</span><h4>Pilih lagu dan atur urutannya</h4></div><span id="release-selected-count">0 dipilih</span></div>
+            <div class="track-picker" id="release-track-picker"><div class="loading-row">Memuat lagu…</div></div>
+            <div class="selected-order-wrap"><div class="selected-order-heading">URUTAN TRACKLIST <small>Seret baris untuk mengubah urutan</small></div><ol class="selected-order" id="release-selected-order"></ol></div>
+            <div class="form-actions"><span class="form-feedback" id="release-feedback"></span><button class="admin-button admin-button-primary" type="submit">Simpan rilisan <span>↗</span></button></div>
+          </form>
+        </div>
+        <div class="admin-panel"><div class="panel-heading"><div><span class="panel-kicker">PUBLISHED RELEASES</span><h3>Diskografi <em id="release-list-count">(0)</em></h3></div></div><div class="managed-list" id="managed-releases"><div class="loading-row">Memuat rilisan…</div></div></div>
+      </section>
+
+      <section class="admin-view" id="view-collections" hidden>
+        <div class="view-intro"><div><div class="eyebrow">03 / THEMATIC ARCHIVE</div><h2>Koleksi <em>tematik.</em></h2><p>Hubungkan lagu melalui tema, suasana, dan pengalaman batin. Satu koleksi dapat berisi banyak genre.</p></div><div class="format-note">CROSS-GENRE CURATION<br>ONE THEME · MANY SOUNDS</div></div>
+        <div class="admin-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">COLLECTION EDITOR</span><h3 id="collection-form-title">Buat koleksi baru</h3></div><button type="button" class="subtle-button" id="reset-collection-form">Reset form</button></div>
+          <form id="collection-form" class="editor-form">
+            <input type="hidden" id="collection-id">
+            <div class="form-grid">
+              <label class="field">Nama koleksi <input id="collection-title" maxlength="180" required placeholder="The Human Condition"></label>
+              <label class="field">Tema / label <input id="collection-theme" maxlength="120" placeholder="INNER DARKNESS"></label>
+              <label class="field field-wide">Artwork koleksi <input type="file" id="collection-cover-file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG, atau WebP. Maksimal 10 MB.</small><span class="cover-current" id="collection-cover-current"></span></label>
+              <label class="field field-wide">Deskripsi <textarea id="collection-description" rows="3" maxlength="1600" placeholder="Apa yang menyatukan lagu-lagu dalam koleksi ini?…"></textarea></label>
+            </div>
+            <div class="track-picker-heading"><div><span class="panel-kicker">CURATION</span><h4>Pilih lagu untuk koleksi</h4></div><span id="collection-selected-count">0 dipilih</span></div>
+            <div class="track-picker" id="collection-track-picker"><div class="loading-row">Memuat lagu…</div></div>
+            <div class="form-actions"><span class="form-feedback" id="collection-feedback"></span><button class="admin-button admin-button-primary" type="submit">Simpan koleksi <span>↗</span></button></div>
+          </form>
+        </div>
+        <div class="admin-panel"><div class="panel-heading"><div><span class="panel-kicker">CURATED WORLDS</span><h3>Koleksi tersimpan <em id="collection-list-count">(0)</em></h3></div></div><div class="managed-list" id="managed-collections"><div class="loading-row">Memuat koleksi…</div></div></div>
+      </section>
+
+      <section class="admin-view" id="view-identity" hidden>
+        <div class="view-intro"><div><div class="eyebrow">04 / ARTIST IDENTITY</div><h2>Identitas <em>artist.</em></h2><p>Atur teks yang muncul pada halaman utama FALN99 tanpa perlu mengedit file konfigurasi secara manual.</p></div></div>
+        <div class="admin-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">PUBLIC PROFILE</span><h3>Profil FALN99</h3></div></div>
+          <form id="identity-form" class="editor-form">
+            <div class="form-grid">
+              <label class="field">Nama artist <input id="identity-name" maxlength="80" required></label>
+              <label class="field">Warna aksen <input id="identity-accent" type="color" value="#bd493f"></label>
+              <label class="field field-wide">Tagline <input id="identity-tagline" maxlength="180"></label>
+              <label class="field field-wide">Deskripsi artist <textarea id="identity-bio" rows="5" maxlength="2000"></textarea></label>
+              <label class="field field-wide">Deskripsi arsip musik <textarea id="identity-library" rows="3" maxlength="600"></textarea></label>
+              <label class="field">Catatan footer <input id="identity-footer" maxlength="180"></label>
+              <label class="field">Lokasi / identitas <input id="identity-location" maxlength="140"></label>
+            </div>
+            <div class="form-actions"><span class="form-feedback" id="identity-feedback"></span><button class="admin-button admin-button-primary" type="submit">Simpan identitas <span>↗</span></button></div>
+          </form>
+        </div>
+        <div class="identity-preview"><img src="/static/images/faln99-master-artwork.webp" alt="Artwork utama FALN99"><div><span class="panel-kicker">MASTER KEY VISUAL / Nº 001</span><h3>THE DARK <em>WITHIN US.</em></h3><p>Artwork utama masih dapat diganti pada tahap pengembangan identitas visual berikutnya.</p></div></div>
+      </section>
+      <footer class="admin-footer"><span>FALN99 / OWNER PORTAL</span><span>PRIVATE MANAGEMENT INTERFACE · V1.7</span></footer>
+    </main>
+  </div>
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+  <dialog class="confirm-dialog" id="confirm-dialog"><form method="dialog"><p id="confirm-message">Yakin ingin menghapus item ini?</p><div><button class="subtle-button" value="cancel">Batal</button><button class="admin-button admin-button-danger" value="confirm">Hapus permanen</button></div></form></dialog>
+</body>
+</html>

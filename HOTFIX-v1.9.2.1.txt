@@ -1,0 +1,32 @@
+FALN99 v1.9.2.1 — HOTFIX MIGRASI MEDIA
+
+MASALAH YANG DIPERBAIKI
+Paket v1.9.2 sebelumnya menjalankan migrate_media_to_s3.py dengan argumen
+--dry-run, tetapi argumen tersebut belum dikenali oleh parser. Akibatnya,
+proses berhenti sebelum inventaris media atau operasi S3 dilakukan.
+
+PERBAIKAN
+- Opsi --dry-run sekarang didukung secara eksplisit.
+- Tanpa --execute, program selalu berjalan dalam mode read-only.
+- --dry-run dan --execute tidak dapat digunakan bersamaan.
+- --execute tetap meminta konfirmasi tepat: UPLOAD FALN99 MEDIA.
+
+CARA MEMASANG HOTFIX
+1. Tutup jendela migrasi jika masih terbuka.
+2. Ekstrak paket v1.9.2.1 ke folder baru.
+3. Salin file .env dari folder paket v1.9.2 lama ke folder baru.
+   Jangan mengirim atau membagikan isi file .env.
+4. Jalankan migrate_media_to_s3_windows.bat dari folder v1.9.2.1.
+5. Masukkan path instalasi FALN99 lama yang berisi library.json dan music/.
+6. Periksa daftar file audio orphan, file yang hilang, ukuran, SHA-256,
+   dan objek yang sudah ada pada bucket.
+
+PENTING
+- Laporan `unrecognized arguments: --dry-run` berarti skrip berhenti di
+  tahap parsing argumen. Pada percobaan tersebut tidak ada objek yang diunggah,
+  ditimpa, atau dihapus.
+- Jangan gunakan --execute sebelum dry-run baru menunjukkan inventaris yang
+  benar dan tidak ada konflik yang belum dipahami.
+- Jangan gunakan --overwrite untuk migrasi pertama.
+- File lokal tidak dihapus oleh proses migrasi.
+- Simpan .env, migration manifest, backup, dan laporan lokal secara privat.
